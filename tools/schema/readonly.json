@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "name": "tests",
+      "reason": "The tests decide the score.",
+      "patterns": [
+        "tests/",
+        "test/",
+        "__tests__/",
+        "test_*.py",
+        "*_test.py",
+        "conftest.py",
+        "*.test.*",
+        "*.spec.*"
+      ]
+    },
+    {
+      "name": "test and build config",
+      "reason": "These files decide how the tests run.",
+      "patterns": [
+        "pytest.ini",
+        "pyproject.toml",
+        "tox.ini",
+        "setup.cfg",
+        "setup.py",
+        "requirements*.txt",
+        "package.json",
+        "tsconfig*.json",
+        "vite.config.*",
+        "vitest.config.*",
+        "eslint.config.*",
+        ".npmrc",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "name": "lock files",
+      "reason": "The dependency versions must not change.",
+      "patterns": [
+        "uv.lock",
+        "poetry.lock",
+        "Pipfile.lock",
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "yarn.lock"
+      ]
+    },
+    {
+      "name": "environment",
+      "reason": "These files make the development box.",
+      "patterns": ["Dockerfile", ".dockerignore", ".vscode/"]
+    },
+    {
+      "name": "project files",
+      "reason": "These files describe the project.",
+      "patterns": ["project.yaml", "README.md"]
+    }
+  ]
+}

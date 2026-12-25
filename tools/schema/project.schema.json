@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "Pattern": {
+      "type": "string"
+    },
+    "Text": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The content of project.yaml.",
+  "properties": {
+    "name": {
+      "maxLength": 50,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Name",
+      "type": "string"
+    },
+    "title": {
+      "$ref": "#/$defs/Text"
+    },
+    "description": {
+      "$ref": "#/$defs/Text"
+    },
+    "languages": {
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "minItems": 1,
+      "title": "Languages",
+      "type": "array"
+    },
+    "tags": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "editable": {
+      "items": {
+        "$ref": "#/$defs/Pattern"
+      },
+      "minItems": 1,
+      "title": "Editable",
+      "type": "array"
+    },
+    "readonly_extra": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Pattern"
+      },
+      "title": "Readonly Extra",
+      "type": "array"
+    },
+    "grading_tests": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Pattern"
+      },
+      "title": "Grading Tests",
+      "type": "array"
+    },
+    "test_report": {
+      "$ref": "#/$defs/Pattern"
+    },
+    "workdir": {
+      "pattern": "^(/[A-Za-z0-9._-]+)+$",
+      "title": "Workdir",
+      "type": "string"
+    },
+    "difficulty": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Difficulty",
+      "type": "integer"
+    },
+    "preview_port": {
+      "anyOf": [
+        {
+          "maximum": 65535,
+          "minimum": 1024,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preview Port"
+    }
+  },
+  "required": [
+    "name",
+    "title",
+    "description",
+    "languages",
+    "editable",
+    "test_report",
+    "workdir",
+    "difficulty"
+  ],
+  "title": "ProjectConfig",
+  "type": "object"
+}
