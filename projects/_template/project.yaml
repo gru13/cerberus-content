@@ -1,0 +1,16 @@
+name: template
+title: Greeter
+description: A small web server that greets a person by name. Copy this folder to start a project.
+languages: [python]
+difficulty: 1
+tags: [example]
+
+# Files that the learner can change. Tests, settings, and lock files stay read-only.
+editable:
+  - src/
+
+# The folder of the project in the container, and the test report below it.
+workdir: /workspace
+test_report: reports/*.xml
+
+preview_port: 8000

@@ -1,0 +1,18 @@
+node_modules/
+.venv/
+__pycache__/
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+secrets/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
