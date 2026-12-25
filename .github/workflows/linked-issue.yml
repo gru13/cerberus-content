@@ -1,0 +1,37 @@
+# Intent: Accept a pull request only when it closes an open issue.
+name: linked-issue
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  issues: read
+  pull-requests: read
+
+jobs:
+  linked-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a linked, open issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.pull_request.body }}
+          REPO: ${{ github.repository }}
+          # Why: the stories for this repository are issues in the platform repository.
+          PLATFORM_REPO: gru13/Cerberus
+        run: |
+          links=$(printf '%s' "$BODY" | grep -oiE "(close[sd]?|fix(e[sd])?|resolve[sd]?) +($PLATFORM_REPO)?#[0-9]+" | awk '{print $2}' | sort -u)
+          if [ -z "$links" ]; then
+            echo "::error::The PR body must link an issue, for example 'Closes #12' or 'Closes $PLATFORM_REPO#11'."
+            exit 1
+          fi
+          for link in $links; do
+            n=${link##*#}
+            case "$link" in "#"*) repo=$REPO ;; *) repo=$PLATFORM_REPO ;; esac
+            info=$(gh api "repos/$repo/issues/$n" --jq '[.state, (.pull_request != null)] | @tsv' 2>/dev/null) || { echo "::error::Issue $link does not exist."; exit 1; }
+            state=$(echo "$info" | cut -f1); is_pr=$(echo "$info" | cut -f2)
+            [ "$is_pr" = "true" ] && { echo "::error::$link is a PR, not an issue."; exit 1; }
+            [ "$state" != "open" ] && { echo "::error::Issue $link is not open."; exit 1; }
+            echo "Linked issue $link is open."
+          done
