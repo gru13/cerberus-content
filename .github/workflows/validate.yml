@@ -1,0 +1,93 @@
+# Intent: Stop a pull request that breaks a project or the validator.
+name: validate
+
+# Why: this runs on every pull request, because a required check that does not start blocks the merge.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tools:
+    name: validator code
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/validate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: tools/validate/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run ty check
+      - run: uv run pytest
+
+  changed:
+    name: find changed projects
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      projects: ${{ steps.find.outputs.projects }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: find
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: bash tools/changed-projects.sh "$BASE" >> "$GITHUB_OUTPUT"
+
+  project:
+    name: check ${{ matrix.project }}
+    needs: changed
+    if: needs.changed.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.changed.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: tools/validate/uv.lock
+      - name: Validate the project
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: uv run --locked --project tools/validate validate "projects/$PROJECT"
+
+  # The one required check: it passes only when every job above is good.
+  validate:
+    name: validate
+    needs: [tools, changed, project]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require good results
+        env:
+          TOOLS: ${{ needs.tools.result }}
+          CHANGED: ${{ needs.changed.result }}
+          PROJECT: ${{ needs.project.result }}
+        run: |
+          echo "tools=$TOOLS changed=$CHANGED project=$PROJECT"
+          [ "$TOOLS" = success ] && [ "$CHANGED" = success ] || exit 1
+          # "skipped" means that no project changed.
+          [ "$PROJECT" = success ] || [ "$PROJECT" = skipped ]

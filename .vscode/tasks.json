@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "validate: project",
+      "detail": "Run every check on one project (needs Docker).",
+      "type": "shell",
+      "command": "uv run --project tools/validate validate projects/${input:project}",
+      "problemMatcher": []
+    },
+    {
+      "label": "validate: check",
+      "detail": "Check the validator code: the same steps as CI.",
+      "type": "shell",
+      "command": "uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run ty check && uv run pytest",
+      "options": { "cwd": "${workspaceFolder}/tools/validate" },
+      "problemMatcher": []
+    },
+    {
+      "label": "validate: schema",
+      "detail": "Write tools/schema/project.schema.json again after a change to ProjectConfig.",
+      "type": "shell",
+      "command": "uv run --project tools/validate python -m content_validator.contract.service",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "project", "type": "promptString", "description": "Folder name in projects/", "default": "_template" }
+  ]
+}
