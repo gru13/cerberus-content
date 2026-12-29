@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "run-project",
+      "detail": "Run the demo of the page layer.",
+      "type": "shell",
+      "command": "python -m minidb",
+      "options": { "cwd": "${workspaceFolder}/src" }
+    },
+    {
+      "label": "run-tests",
+      "detail": "Run all tests and write the JUnit report.",
+      "type": "shell",
+      "command": "python -m pytest --junitxml=reports/junit.xml"
+    }
+  ]
+}
