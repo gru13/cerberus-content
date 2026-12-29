@@ -1,0 +1,14 @@
+name: minidb
+title: minidb
+description: A small database in plain Python. It stores rows in checksummed pages of one file.
+languages: [python]
+difficulty: 5
+tags: [database, storage, binary-format]
+
+# Files that the learner can change. Tests, settings, and lock files stay read-only.
+editable:
+  - src/
+
+# The folder of the project in the container, and the test report below it.
+workdir: /workspace
+test_report: reports/*.xml
