@@ -22,9 +22,31 @@
       "type": "shell",
       "command": "uv run --project tools/validate python -m content_validator.contract.service",
       "problemMatcher": []
+    },
+    {
+      "label": "catalogue: list",
+      "detail": "List the sample projects and whether each one is on.",
+      "type": "shell",
+      "command": "python3 catalogue.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "catalogue: on",
+      "detail": "Build and start a sample project with a web page (needs Docker).",
+      "type": "shell",
+      "command": "python3 catalogue.py on ${input:catalogueProject}",
+      "problemMatcher": []
+    },
+    {
+      "label": "catalogue: off",
+      "detail": "Stop a sample project. Its saved data is kept.",
+      "type": "shell",
+      "command": "python3 catalogue.py off ${input:catalogueProject}",
+      "problemMatcher": []
     }
   ],
   "inputs": [
-    { "id": "project", "type": "promptString", "description": "Folder name in projects/", "default": "_template" }
+    { "id": "project", "type": "promptString", "description": "Folder name in projects/", "default": "_template" },
+    { "id": "catalogueProject", "type": "pickString", "description": "Sample project", "options": ["meetplan"], "default": "meetplan" }
   ]
 }
