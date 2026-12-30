@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "run-project",
+      "detail": "Start the API and the page. The page is on port 5173.",
+      "dependsOn": ["run-api", "run-web"],
+      "dependsOrder": "parallel"
+    },
+    {
+      "label": "run-api",
+      "detail": "Start the API on port 8000 inside the container.",
+      "type": "shell",
+      "command": "python -m uvicorn meetplan.app:app --host 127.0.0.1 --port 8000 --reload",
+      "options": { "cwd": "${workspaceFolder}/api/src" }
+    },
+    {
+      "label": "run-web",
+      "detail": "Start the page on port 5173.",
+      "type": "shell",
+      "command": "vite",
+      "options": { "cwd": "${workspaceFolder}/web" }
+    },
+    {
+      "label": "run-tests",
+      "detail": "Run the tests of the API and of the page at the same time.",
+      "dependsOn": ["test-api", "test-web"],
+      "dependsOrder": "parallel"
+    },
+    {
+      "label": "test-api",
+      "detail": "Run the API tests and write reports/api.xml.",
+      "type": "shell",
+      "command": "python -m pytest --junitxml=../reports/api.xml",
+      "options": { "cwd": "${workspaceFolder}/api" }
+    },
+    {
+      "label": "test-web",
+      "detail": "Run the page tests and write reports/web.xml.",
+      "type": "shell",
+      "command": "vitest run",
+      "options": { "cwd": "${workspaceFolder}/web" }
+    }
+  ]
+}

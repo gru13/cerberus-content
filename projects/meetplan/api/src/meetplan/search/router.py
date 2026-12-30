@@ -1,0 +1,30 @@
+"""Intent: Offer the search for meetings over HTTP."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Query, Request
+
+from meetplan.meetings.fields import DbId
+from meetplan.search import service
+from meetplan.search.schemas import SearchInput, SearchView, When
+
+TEXT_LENGTH_MAX = 80
+
+router = APIRouter(prefix="/api")
+
+# ==================== CORE ====================
+
+
+# :::rt:::
+@router.get("/search")
+def search_meetings(
+    request: Request,
+    text: Annotated[str, Query(max_length=TEXT_LENGTH_MAX)] = "",
+    person: DbId | None = None,
+    room: str | None = None,
+    when: When = "upcoming",
+) -> SearchView:
+    """Find meetings."""
+    data = SearchInput(text=text, person_id=person, room=room, when=when)
+    state = request.app.state
+    return service.search(state.database_path, state.clock, data)
