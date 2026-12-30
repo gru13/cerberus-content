@@ -20,7 +20,11 @@ type Props = {
 function Marked({ text, words }: { text: string; words: string[] }): React.ReactNode {
   return markParts(text, words).map((part, index) =>
     part.match ? (
-      <mark key={index} className="rounded-xs bg-amber-200 text-inherit">
+      <mark
+        key={index}
+        className="rounded-xs bg-amber-200 text-inherit dark:bg-amber-700/70
+          dark:text-neutral-50"
+      >
         {part.text}
       </mark>
     ) : (

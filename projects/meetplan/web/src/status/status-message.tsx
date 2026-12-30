@@ -37,7 +37,7 @@ export function StatusMessage({ notice, atTop, onDone }: Props): React.JSX.Eleme
         )}
       </div>
       {notice?.problem && (
-        <p role="alert" className={`${pill} bg-destructive text-white`}>
+        <p role="alert" className={`${pill} bg-destructive text-white dark:text-neutral-950`}>
           {notice.text}
         </p>
       )}

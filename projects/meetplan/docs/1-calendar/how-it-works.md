@@ -139,12 +139,28 @@ The folders of `web/src/`:
 | `calendar/` | The week: days, hours, and blocks |
 | `meeting/` | The form, the details, and the delete question |
 | `team/` | People and rooms |
+| `theme/` | The light and the dark theme |
 
 ### The address
 
 The address of the page holds what you see, for example `/?week=2026-12-28&person=1&meeting=11`. **TanStack Router**
 reads it. When you go to the next week, the page changes the address, and the calendar follows it. So the back button, a
 reload, and a link that you send to a colleague all work.
+
+### Light and dark
+
+The page has a light and a dark theme. Most colours have a name in `index.css`, for example `--background`. The class
+`dark` on the `<html>` element gives these names other values, so a component does not need to know the theme. For a
+colour that only one place uses, the component names both: `bg-red-50 dark:bg-red-950` is a light red, and a dark red in
+the dark theme.
+
+A small script in `web/index.html` decides which theme to use, before the browser draws anything:
+
+1. Did you choose a theme in this browser? Then take it.
+2. If not, take the theme of your computer.
+
+The button in the top bar changes the theme, and `use-theme.ts` stores your choice in the browser. When the browser does
+not allow that, the button still works until you load the page again.
 
 ### Where a block goes
 

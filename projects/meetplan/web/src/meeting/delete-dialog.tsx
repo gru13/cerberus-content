@@ -43,7 +43,11 @@ export function DeleteDialog(props: Props): React.JSX.Element {
           </DialogDescription>
         </DialogHeader>
         {changed && (
-          <div role="alert" className="rounded-lg border-2 border-amber-500 bg-amber-50 p-3">
+          <div
+            role="alert"
+            className="rounded-lg border-2 border-amber-500 bg-amber-50 p-3 dark:bg-amber-950
+              dark:text-amber-100"
+          >
             <p className="font-semibold">Somebody changed this meeting in the meantime.</p>
             <ul className="list-disc pl-4">
               {differences(seen, meeting, props).map((line) => (
@@ -73,7 +77,7 @@ export function DeleteDialog(props: Props): React.JSX.Element {
             </Button>
             <Button
               variant="destructive"
-              className={FOCUS}
+              className={`${FOCUS} dark:bg-destructive/15`}
               disabled={remove.isPending}
               onClick={() => remove.mutate({ meeting, later: false })}
             >

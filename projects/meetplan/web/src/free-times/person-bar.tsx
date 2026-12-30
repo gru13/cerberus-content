@@ -21,7 +21,7 @@ function place({ left, width }: BarPart): React.CSSProperties {
   return { left: `${left}%`, width: `${width}%` }
 }
 
-/** Grey is outside of working hours, white is free, dark is busy. */
+/** Three shades show outside of working hours, free, and busy. */
 export function PersonBar({ person, times, window, zone, selected }: Props): React.JSX.Element {
   const range = (time: Interval): string => timeRangeText(time.starts_at, time.ends_at, zone)
   const working = (times?.working ?? []).flatMap((time) => {
@@ -43,7 +43,7 @@ export function PersonBar({ person, times, window, zone, selected }: Props): Rea
       <div
         role="group"
         aria-label={`Day of ${person.name}`}
-        className="relative h-8 rounded-md bg-neutral-200"
+        className="relative h-8 rounded-md bg-neutral-200 dark:bg-neutral-700"
       >
         <span className="sr-only">
           {working.length
@@ -54,7 +54,7 @@ export function PersonBar({ person, times, window, zone, selected }: Props): Rea
           <span
             key={time.starts_at}
             data-testid="working"
-            className="absolute inset-y-0.5 rounded-[3px] bg-white"
+            className="absolute inset-y-0.5 rounded-[3px] bg-white dark:bg-neutral-500"
             style={place(part)}
           />
         ))}
@@ -69,7 +69,7 @@ export function PersonBar({ person, times, window, zone, selected }: Props): Rea
                 aria-label={label}
                 title={label}
                 className="absolute inset-y-1 overflow-hidden rounded-[3px] border border-white
-                  bg-neutral-600"
+                  bg-neutral-600 dark:border-neutral-500 dark:bg-neutral-200"
                 style={place(part)}
               />
             )
@@ -80,7 +80,7 @@ export function PersonBar({ person, times, window, zone, selected }: Props): Rea
             data-testid="band"
             aria-hidden="true"
             className="pointer-events-none absolute -inset-y-1.5 border-x-2 border-emerald-600
-              bg-emerald-400/35"
+              bg-emerald-400/35 dark:border-emerald-400"
             style={place(band)}
           />
         )}

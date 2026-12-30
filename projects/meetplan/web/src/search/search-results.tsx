@@ -31,7 +31,8 @@ export function SearchResults({ found, onClear, ...props }: Props): React.JSX.El
   return (
     <div
       aria-busy={found.isPlaceholderData}
-      className={`flex flex-col gap-3 ${found.isPlaceholderData ? "opacity-60" : ""}`}
+      className={`flex flex-col gap-3
+        ${found.isPlaceholderData ? "opacity-60 dark:opacity-80" : ""}`}
     >
       {meetings.length === 0 && (
         <div className="flex flex-col items-start gap-2">

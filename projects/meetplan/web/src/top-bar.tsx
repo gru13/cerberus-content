@@ -4,6 +4,7 @@ import { CalendarDaysIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-reac
 import type { Person } from "@/api/types"
 import { Button } from "@/components/ui/button"
 import { FOCUS } from "@/lib/focus"
+import { ThemeButton } from "@/theme/theme-button"
 import { weekRangeText } from "@/time/text"
 import { TopActions } from "@/top-actions"
 import type { TopActionsProps } from "@/top-actions"
@@ -44,7 +45,7 @@ function WeekArrows({ onStep }: Pick<Props, "onStep">): React.JSX.Element {
   )
 }
 
-/** The name, the week with its arrows, the new meeting, and whose week it is. */
+/** The name, the week with its arrows, the new meeting, whose week, the theme. */
 export function TopBar(props: Props): React.JSX.Element {
   return (
     <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5">
@@ -67,6 +68,7 @@ export function TopBar(props: Props): React.JSX.Element {
       <div className="flex-1" />
       <TopActions {...props} />
       <ViewAs people={props.people} viewerId={props.viewerId} onPerson={props.onPerson} />
+      <ThemeButton />
     </header>
   )
 }

@@ -78,7 +78,7 @@ export function RoomAndPeople(props: Props): React.JSX.Element {
         {busy.length > 0 && (
           <div
             className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs
-            text-amber-900"
+            text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
           >
             {busy.map((line) => (
               <p key={line}>{line}</p>

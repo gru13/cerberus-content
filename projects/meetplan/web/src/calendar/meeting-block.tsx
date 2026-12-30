@@ -39,7 +39,7 @@ type Props = {
 /** Give the classes that show the room, my answer, and the selection. */
 function lookClasses(answer: Answer, selected: boolean, low: boolean): string {
   const fill = answer === "waiting" ? "border-dashed bg-background" : "bg-room-fill"
-  const faded = answer === "declined" ? "opacity-50" : ""
+  const faded = answer === "declined" ? "opacity-50 dark:opacity-75" : ""
   const ring = selected ? "z-10 ring-2 ring-foreground" : ""
   return `${fill} ${faded} ${ring} ${low ? "py-0 leading-[17px]" : "py-1 leading-tight"}`
 }

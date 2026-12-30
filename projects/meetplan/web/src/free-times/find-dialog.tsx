@@ -56,7 +56,7 @@ export function FindDialog(props: Props): React.JSX.Element {
         {!hint && found.data && dates.length > 0 && (
           <div
             aria-busy={found.isPlaceholderData}
-            className={found.isPlaceholderData ? "opacity-60" : ""}
+            className={found.isPlaceholderData ? "opacity-60 dark:opacity-80" : ""}
           >
             <FindResults
               found={found.data}

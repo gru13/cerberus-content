@@ -67,9 +67,9 @@ function Hours({ date, zone, window }: { date: string; zone: string; window: Int
 }
 
 const KINDS = [
-  ["Free", "border bg-white"],
-  ["Outside working hours", "bg-neutral-200"],
-  ["Busy", "bg-neutral-600"],
+  ["Free", "border bg-white dark:bg-neutral-500"],
+  ["Outside working hours", "bg-neutral-200 dark:bg-neutral-700"],
+  ["Busy", "bg-neutral-600 dark:bg-neutral-200"],
 ] as const
 
 /** What the colours of the bars mean. */

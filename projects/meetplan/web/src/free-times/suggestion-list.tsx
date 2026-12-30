@@ -42,7 +42,9 @@ export function SuggestionList(props: Props): React.JSX.Element {
               onFocus={() => props.onShow(one)}
               className={`w-full cursor-pointer rounded-lg border px-3 py-2 text-left text-sm
                 hover:border-emerald-600 hover:bg-emerald-50 ${FOCUS}
-                ${one === props.selected ? "border-emerald-600 bg-emerald-50" : ""}`}
+                dark:hover:border-emerald-500 dark:hover:bg-emerald-950
+                ${one === props.selected ? "border-emerald-600 bg-emerald-50" : ""}
+                ${one === props.selected ? "dark:border-emerald-500 dark:bg-emerald-950" : ""}`}
             >
               <span className="block font-medium tabular-nums">
                 {whenText(one.starts_at, one.ends_at, zone)}
