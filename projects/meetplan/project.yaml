@@ -1,0 +1,21 @@
+name: meetplan
+title: Meetplan
+description: A meeting planner for a small team. A week calendar in the browser, an API in Python, and a SQLite database.
+languages: [python, typescript]
+difficulty: 4
+tags: [web, react, fastapi, sqlite, calendar, time-zones]
+
+# Files that the learner can change. Tests, settings, and lock files stay read-only.
+editable:
+  - api/src/
+  - web/src/
+
+# The shadcn tool writes these files. Nobody changes them by hand.
+readonly_extra:
+  - web/src/components/ui/**
+
+# The folder of the project in the container, and the test reports below it.
+workdir: /workspace
+test_report: reports/*.xml
+
+preview_port: 5173
