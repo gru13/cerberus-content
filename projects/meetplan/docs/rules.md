@@ -80,3 +80,4 @@ Correct code follows every rule here, on every call. When something looks wrong,
 45. **A refused form keeps what you typed,** and shows the reason.
 46. **A hidden room hides its meetings on the page only.** The data stays the same.
 47. **When a read fails, the page says so and asks again** every 3 seconds, until it works.
+48. **A chosen theme stays in this browser.** Without a choice, the page takes the theme of the computer.

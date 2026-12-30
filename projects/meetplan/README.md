@@ -104,6 +104,7 @@ An error answer always has the same form: `{"code": "...", "message": "...", "de
 | `web/src/series/` | The repeat in the form, and the choice between one date and the later ones |
 | `web/src/search/` | The search dialog |
 | `web/src/team/` | The people and the rooms on the page |
+| `web/src/theme/` | The button for the light and the dark theme |
 | `web/src/components/ui/` | Buttons, inputs, and dialogs that the shadcn tool wrote. Nobody changes them by hand |
 | `web/tests/` | The tests of the page, with a small copy of the API in `fake-api.ts` |
 | `docs/` | How everything works |

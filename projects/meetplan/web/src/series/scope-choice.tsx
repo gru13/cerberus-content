@@ -18,6 +18,8 @@ type Props = {
 /** The question with its two answers and Cancel. */
 export function ScopeChoice(props: Props): React.JSX.Element {
   const shared = { type: "button", className: FOCUS, disabled: props.busy } as const
+  // Why: the red text of a dark delete button needs a paler fill to stay readable.
+  const look = props.variant === "destructive" ? `${FOCUS} dark:bg-destructive/15` : FOCUS
   return (
     <div
       role="group"
@@ -30,11 +32,11 @@ export function ScopeChoice(props: Props): React.JSX.Element {
         <Button {...shared} variant="ghost" className={`mr-auto ${FOCUS}`} onClick={props.onCancel}>
           Cancel
         </Button>
-        <Button {...shared} variant={props.variant} onClick={props.onOne}>
+        <Button {...shared} variant={props.variant} className={look} onClick={props.onOne}>
           Only this meeting
         </Button>
         {props.onLater && (
-          <Button {...shared} variant={props.variant} onClick={props.onLater}>
+          <Button {...shared} variant={props.variant} className={look} onClick={props.onLater}>
             This and the later ones
           </Button>
         )}

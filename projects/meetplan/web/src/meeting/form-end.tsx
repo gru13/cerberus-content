@@ -21,7 +21,8 @@ export function FormEnd({ error, reasons, saving, gone, onCancel }: Props): Reac
       {gone && (
         <p
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800
+            dark:border-red-900 dark:bg-red-950 dark:text-red-200"
         >
           This meeting was deleted while you were editing.
         </p>
@@ -29,7 +30,8 @@ export function FormEnd({ error, reasons, saving, gone, onCancel }: Props): Reac
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800
+            dark:border-red-900 dark:bg-red-950 dark:text-red-200"
         >
           <p>{error.message}</p>
           {reasons.map((reason) => (

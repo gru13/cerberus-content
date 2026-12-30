@@ -109,5 +109,7 @@ describe("with the keyboard only", () => {
     }
     await user.tab()
     expect(screen.getByRole("combobox", { name: "View as" })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole("button", { name: "Switch to dark theme" })).toHaveFocus()
   })
 })

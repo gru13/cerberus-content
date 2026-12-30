@@ -20,8 +20,8 @@ const SLOT_MINUTES = 30
 const SLOT_PIXELS = HOUR_PIXELS / 2
 const SLOTS_PER_DAY = 48
 const HOUR_LINES =
-  "repeating-linear-gradient(to bottom, #ececec 0 1px, transparent 1px 28px," +
-  " #f4f4f4 28px 29px, transparent 29px 56px)"
+  "repeating-linear-gradient(to bottom, var(--hour-line) 0 1px, transparent 1px 28px," +
+  " var(--half-line) 28px 29px, transparent 29px 56px)"
 
 export type ColumnProps = {
   meetings: Meeting[]
@@ -38,13 +38,13 @@ export type ColumnProps = {
   drag: BlockDrag
 }
 
-/** Give the background: hour lines, and a light grey outside the working hours. */
+/** Give the background: hour lines, and a shade outside the working hours. */
 function background(workStart: string, workEnd: string): string {
   const start = (minutesOfTime(workStart) * HOUR_PIXELS) / 60
   const end = (minutesOfTime(workEnd) * HOUR_PIXELS) / 60
   const grey =
-    `linear-gradient(to bottom, #fafafa 0 ${start}px, transparent ${start}px ${end}px,` +
-    ` #fafafa ${end}px)`
+    `linear-gradient(to bottom, var(--off-hours) 0 ${start}px, transparent ${start}px ${end}px,` +
+    ` var(--off-hours) ${end}px)`
   return `${HOUR_LINES}, ${grey}`
 }
 
@@ -61,7 +61,8 @@ function NowLine({ minutes }: { minutes: number }): React.JSX.Element {
     <div
       data-testid="now-line"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 z-20 h-0.5 -translate-y-px bg-red-600"
+      className="pointer-events-none absolute inset-x-0 z-20 h-0.5 -translate-y-px bg-red-600
+        dark:bg-red-500"
       style={{ top: (minutes * HOUR_PIXELS) / 60 }}
     >
       <span

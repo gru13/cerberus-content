@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- The theme is set here, before the first paint, so a dark page does not flash white. -->
+    <script>
+      ;(function () {
+        var stored = null
+        try {
+          stored = localStorage.getItem("theme")
+        } catch (error) {
+          // Why: the browser may refuse storage. Then the computer decides.
+        }
+        var known = stored === "dark" || stored === "light"
+        var dark = known ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+        if (dark) document.documentElement.classList.add("dark")
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+      })()
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- No icon. Without this line, the browser asks for one and gets an error. -->

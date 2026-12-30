@@ -24,7 +24,7 @@ export function ConflictBox({ old, onUseNewer, onKeep, ...team }: Props): React.
     <div
       role="alert"
       className="flex flex-col gap-2 rounded-lg border-2 border-amber-500 bg-amber-50 p-3
-        text-sm text-amber-950"
+        text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100"
     >
       <p className="font-semibold">Somebody changed this meeting while you were editing.</p>
       {ready ? (

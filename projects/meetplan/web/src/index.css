@@ -1,10 +1,10 @@
-/** Intent: Set the colors, the font, and the corner size of the page. */
+/** Intent: Set the colors of both themes, the font, and the corner size of the page. */
 
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/geist";
 
-/* The page has one light theme, so a `dark:` class works only below a `.dark` element. */
+/* The dark theme is the class `dark` on <html>. A `dark:` class works below that element. */
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -27,7 +27,33 @@
   --border: #e5e5e5;
   --input: #d4d4d4;
   --ring: #171717;
+  --hour-line: #ececec;
+  --half-line: #f4f4f4;
+  --off-hours: #fafafa;
   --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121212;
+  --foreground: #f2f2f2;
+  --card: #1c1c1c;
+  --popover: #1c1c1c;
+  --primary: #f2f2f2;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #f2f2f2;
+  --muted: #262626;
+  --muted-foreground: #adadad;
+  --accent: #2e2e2e;
+  --accent-foreground: #f2f2f2;
+  --destructive: #f87171;
+  --border: #303030;
+  --input: #4a4a4a;
+  --ring: #f2f2f2;
+  --hour-line: #2a2a2a;
+  --half-line: #1f1f1f;
+  --off-hours: #181818;
 }
 
 /* The colors of one room: the border, the pale fill, and the text on it. */
@@ -50,6 +76,26 @@
   --room: #8a8a8a;
   --room-fill: #f0f0f0;
   --room-text: #333333;
+}
+.dark .room-banyan {
+  --room: #f0a040;
+  --room-fill: #3a2a12;
+  --room-text: #ffd9a0;
+}
+.dark .room-studio {
+  --room: #6b9cf5;
+  --room-fill: #1b2a47;
+  --room-text: #c3d8ff;
+}
+.dark .room-neem {
+  --room: #3dbb82;
+  --room-fill: #123524;
+  --room-text: #b5efd1;
+}
+.dark .room-online {
+  --room: #9a9a9a;
+  --room-fill: #2a2a2a;
+  --room-text: #dcdcdc;
 }
 
 /* These lines make Tailwind classes, such as `bg-card`, from the values above. */
