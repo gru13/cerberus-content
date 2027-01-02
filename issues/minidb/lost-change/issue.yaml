@@ -1,0 +1,23 @@
+title: A saved change is gone after other pages are read
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Write a new body to page 1.
+    3. Read pages 2 and 3.
+    4. Read page 1 again.
+  expected: Page 1 has the new body.
+  actual: Page 1 has the old body. There is no error.
+category: state-mutation
+difficulty: 2
+hints:
+  - What happens to page 1 when the cache needs space for page 3?
+  - Look at the moment a page leaves memory. What must be true before that?
+  - A page can leave memory while the file still has its old body.
+expected_failures:
+  - tests.test_page_cache::test_changed_page_is_written_once_when_it_leaves
+  - tests.test_page_cache::test_failed_write_of_the_old_page_adds_no_page
+  - tests.test_page_cache::test_failed_write_of_the_old_page_keeps_the_change[read]
+  - tests.test_page_cache::test_failed_write_of_the_old_page_keeps_the_change[write]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[1]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[2]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[5]

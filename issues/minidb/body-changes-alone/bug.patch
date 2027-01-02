@@ -1,0 +1,11 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -107,7 +107,7 @@
+         self._pages.check_write(number, body)
+         if number not in self._cached:
+             self._make_room()
+-        self._cached[number] = CachedPage(bytes(body), changed=True)
++        self._cached[number] = CachedPage(body, changed=True)
+         self._cached.move_to_end(number)
+ 
+     def add(self, body: bytes | bytearray) -> int:

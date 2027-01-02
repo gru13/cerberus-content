@@ -1,0 +1,27 @@
+title: The cache holds more pages than its maximum
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Read pages 1, 2 and 3.
+    3. Look at the page numbers that are in memory.
+  expected: Two pages are in memory, 2 and 3.
+  actual: Three pages are in memory, 1, 2 and 3.
+category: off-by-one
+difficulty: 1
+hints:
+  - When does the cache decide that it is full?
+  - Count the pages in memory just before the third page comes in.
+  - Work through the check for a cache that already holds exactly its maximum.
+expected_failures:
+  - tests.test_page_cache::test_add_keeps_the_new_page_as_most_recently_used
+  - tests.test_page_cache::test_cache_of_size_one_holds_the_last_page
+  - tests.test_page_cache::test_changed_page_is_written_once_when_it_leaves
+  - tests.test_page_cache::test_failed_write_of_the_old_page_adds_no_page
+  - tests.test_page_cache::test_failed_write_of_the_old_page_keeps_the_change[read]
+  - tests.test_page_cache::test_failed_write_of_the_old_page_keeps_the_change[write]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[1]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[20]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[2]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[5]
+  - tests.test_page_cache::test_read_makes_a_page_most_recently_used
+  - tests.test_page_cache::test_write_makes_a_page_most_recently_used

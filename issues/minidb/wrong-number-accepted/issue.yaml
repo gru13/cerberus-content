@@ -1,0 +1,18 @@
+title: A write to a page that does not exist gives no error
+report:
+  steps: |
+    1. Make a file with 4 pages and a cache with space for 2 pages.
+    2. Write a body to page 99.
+    3. Read pages 1 and 2.
+  expected: The write to page 99 fails with a page number error. Both reads work.
+  actual: The write works. The read of page 2 fails with a page number error, although page 2 exists.
+category: validation-missing
+difficulty: 2
+hints:
+  - Which call is wrong here, and which call gives the error?
+  - When does a written page reach the file?
+  - A wrong call should be refused before anything in memory changes.
+expected_failures:
+  - tests.test_page_cache::test_wrong_body_size_keeps_the_old_body
+  - tests.test_page_cache::test_wrong_number_changes_nothing[0]
+  - tests.test_page_cache::test_wrong_number_changes_nothing[5]

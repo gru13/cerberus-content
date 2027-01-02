@@ -1,0 +1,17 @@
+title: A page in memory changes without a write
+report:
+  steps: |
+    1. Put a new body in a bytearray.
+    2. Write it to page 1.
+    3. Change the first byte of the bytearray, but do not call write again.
+    4. Read page 1.
+  expected: Page 1 has the body that was given to write.
+  actual: Page 1 has the later change too.
+category: state-mutation
+difficulty: 3
+hints:
+  - Who else can still change the body after the write?
+  - What is the difference between bytes and bytearray in Python?
+  - Ask if the cache and the caller hold the same object or two objects.
+expected_failures:
+  - tests.test_page_cache::test_later_change_of_a_written_bytearray_has_no_effect

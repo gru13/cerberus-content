@@ -1,0 +1,17 @@
+title: A page keeps its old data although the second flush works
+report:
+  steps: |
+    1. Write a new body to page 1.
+    2. Call flush while the disk is full. It fails.
+    3. Make space on the disk and call flush again. It works.
+    4. Open the file again and read page 1.
+  expected: Page 1 has the new body.
+  actual: Page 1 has the old body, although the second flush gave no error.
+category: state-mutation
+difficulty: 4
+hints:
+  - What does the second flush think it still has to do?
+  - Look at what flush changes in memory, and when.
+  - What is left behind when the write in the middle of flush fails?
+expected_failures:
+  - tests.test_page_cache::test_failed_flush_keeps_the_unsaved_pages_marked

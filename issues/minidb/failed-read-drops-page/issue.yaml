@@ -1,0 +1,19 @@
+title: After a failed read, a good page is no longer in memory
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Read pages 1 and 2.
+    3. Read page 3, which is damaged in the file. This read fails.
+    4. Look at the page numbers that are in memory.
+  expected: Pages 1 and 2 are still in memory.
+  actual: Only page 2 is in memory.
+category: state-mutation
+difficulty: 3
+hints:
+  - What should a call that fails change in the cache?
+  - Write down the steps of a read of a page that is not in memory. Which step can fail?
+  - Look at the order of the steps, and at what is already done when the error comes.
+expected_failures:
+  - tests.test_page_cache::test_damaged_page_is_not_kept_or_counted
+  - tests.test_page_cache::test_wrong_number_changes_nothing[0]
+  - tests.test_page_cache::test_wrong_number_changes_nothing[5]

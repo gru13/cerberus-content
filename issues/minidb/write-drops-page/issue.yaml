@@ -1,0 +1,17 @@
+title: Writing to a page in memory makes another page leave
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Read pages 1 and 2.
+    3. Write a new body to page 2.
+    4. Look at the page numbers that are in memory.
+  expected: Pages 1 and 2 are both in memory.
+  actual: Only page 2 is in memory. Page 1 left, although nothing needed its space.
+category: wrong-condition
+difficulty: 2
+hints:
+  - How many pages are in memory before the write, and how many should be there after it?
+  - When does a write really need more space?
+  - Think about a write to a page that is already in memory.
+expected_failures:
+  - tests.test_page_cache::test_write_of_a_cached_page_removes_no_page

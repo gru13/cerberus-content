@@ -1,0 +1,17 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -105,9 +105,12 @@
+         Errors: PageNumberError, BodySizeError, OSError (the removed page cannot be written).
+         """
+         self._pages.check_write(number, body)
+-        if number not in self._cached:
++        changed = True
++        if number in self._cached:
++            changed = self._cached[number].changed
++        else:
+             self._make_room()
+-        self._cached[number] = CachedPage(bytes(body), changed=True)
++        self._cached[number] = CachedPage(bytes(body), changed=changed)
+         self._cached.move_to_end(number)
+ 
+     def add(self, body: bytes | bytearray) -> int:

@@ -1,0 +1,17 @@
+title: A page that is used often is read from the file again
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Read pages 1 and 2, then page 1 again.
+    3. Read page 3, then page 1 once more.
+    4. Look at the number of hits and misses.
+  expected: There are 2 hits and 3 misses. Page 1 stays in memory, because it was used just before page 3.
+  actual: There is 1 hit and there are 4 misses. All bodies are correct, but page 1 is read from the file twice.
+category: sorting-ordering
+difficulty: 2
+hints:
+  - Which page should leave when page 3 comes in, and which one leaves?
+  - How does the cache know which page was used last?
+  - Compare what a read and a write do to the order of the pages in memory.
+expected_failures:
+  - tests.test_page_cache::test_read_makes_a_page_most_recently_used
