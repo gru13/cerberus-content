@@ -1,0 +1,10 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -88,7 +88,6 @@
+         Errors: PageNumberError, DamagedPageError, OSError (also from the removed page).
+         """
+         if number in self._cached:
+-            self._cached.move_to_end(number)
+             self._hits += 1
+             return self._cached[number].body
+         body = self._pages.read_page(number)
