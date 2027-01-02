@@ -1,0 +1,10 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -132,6 +132,6 @@
+         for number in sorted(self._cached):
+             page = self._cached[number]
+             if page.changed:
++                page.changed = False
+                 self._pages.write_page(number, page.body)
+-                page.changed = False
+         self._pages.sync()
