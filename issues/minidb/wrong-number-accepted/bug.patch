@@ -1,0 +1,10 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -104,7 +104,6 @@
+         Technical: Keeps a copy of the body as changed; does not read this page from the file.
+         Errors: PageNumberError, BodySizeError, OSError (the removed page cannot be written).
+         """
+-        self._pages.check_write(number, body)
+         if number not in self._cached:
+             self._make_room()
+         self._cached[number] = CachedPage(bytes(body), changed=True)
