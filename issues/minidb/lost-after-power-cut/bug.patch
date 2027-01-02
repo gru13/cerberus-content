@@ -1,0 +1,11 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -129,6 +129,8 @@
+         Technical: Writes in page number order, then always calls `sync`.
+         Errors: OSError (a page cannot be written, or the disk cannot be reached).
+         """
++        if not any(page.changed for page in self._cached.values()):
++            return
+         for number in sorted(self._cached):
+             page = self._cached[number]
+             if page.changed:

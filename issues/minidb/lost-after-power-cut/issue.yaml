@@ -1,0 +1,17 @@
+title: A change can be lost in a power cut after flush
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Write a new body to page 1, then read pages 2 and 3.
+    3. Call flush. It gives no error.
+    4. The computer loses power. Start it again and read page 1.
+  expected: Page 1 has the new body, because flush promises that all changes are on the disk.
+  actual: Page 1 can have the old body.
+category: wrong-condition
+difficulty: 5
+hints:
+  - Is a write to a file the same as a change that is safely on the disk?
+  - Which pages were written before flush was called, and by which step?
+  - What does flush do when no page in memory is marked as changed?
+expected_failures:
+  - tests.test_page_cache::test_second_flush_writes_nothing_but_syncs
