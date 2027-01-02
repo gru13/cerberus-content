@@ -1,0 +1,11 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -72,7 +72,7 @@
+         Technical: Writes a changed page to the file first, then removes it.
+         Errors: OSError (the changed page cannot be written).
+         """
+-        if len(self._cached) < self._size_max:
++        if len(self._cached) <= self._size_max:
+             return
+         number = next(iter(self._cached))
+         oldest = self._cached[number]
