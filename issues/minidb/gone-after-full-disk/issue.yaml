@@ -1,0 +1,19 @@
+title: A change disappears when the disk is full for a moment
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Write a new body to page 1, then read page 2.
+    3. Read page 3 while the disk is full. This read fails.
+    4. Make space on the disk and read page 1.
+  expected: Page 1 has the new body.
+  actual: Page 1 has the old body.
+category: state-mutation
+difficulty: 4
+hints:
+  - Why does a read need to write to the disk at all?
+  - Where is the only copy of the new body when the disk is full?
+  - Look at the order of the steps when a page leaves memory.
+expected_failures:
+  - tests.test_page_cache::test_failed_write_of_the_old_page_adds_no_page
+  - tests.test_page_cache::test_failed_write_of_the_old_page_keeps_the_change[read]
+  - tests.test_page_cache::test_failed_write_of_the_old_page_keeps_the_change[write]

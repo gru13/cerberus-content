@@ -1,0 +1,13 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -76,9 +76,9 @@
+             return
+         number = next(iter(self._cached))
+         oldest = self._cached[number]
++        del self._cached[number]
+         if oldest.changed:
+             self._pages.write_page(number, oldest.body)
+-        del self._cached[number]
+ 
+     def read(self, number: int) -> bytes:
+         """Give the body of one page, from memory when possible.
