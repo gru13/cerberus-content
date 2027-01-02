@@ -1,0 +1,17 @@
+title: A failed add leaves one more page in the file
+report:
+  steps: |
+    1. Make a file with 4 pages and a cache with space for 2 pages.
+    2. Write a new body to page 1, then read page 2.
+    3. Add a page while page 1 cannot be written to the file. The add fails.
+    4. Look at the number of pages in the file.
+  expected: The file has the same number of pages as before.
+  actual: The file has one more page, and nobody got its number.
+category: state-mutation
+difficulty: 4
+hints:
+  - What should the file look like after an add that fails?
+  - An add does two things that can fail. Which ones?
+  - Which of the two can be tried again without a trace, and which one cannot?
+expected_failures:
+  - tests.test_page_cache::test_failed_write_of_the_old_page_adds_no_page

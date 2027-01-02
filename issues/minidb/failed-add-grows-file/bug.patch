@@ -1,0 +1,12 @@
+--- a/src/minidb/cache/page_cache.py
++++ b/src/minidb/cache/page_cache.py
+@@ -117,8 +117,8 @@
+         Technical: Makes room first, then adds the page to the file at once.
+         Errors: BodySizeError, DatabaseFullError, OSError.
+         """
++        number = self._pages.add_page(body)
+         self._make_room()
+-        number = self._pages.add_page(body)
+         self._cached[number] = CachedPage(bytes(body), changed=False)
+         return number
+ 
