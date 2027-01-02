@@ -1,0 +1,18 @@
+title: A change is lost when the page was read before
+report:
+  steps: |
+    1. Make a cache with space for 2 pages.
+    2. Read page 1, then write a new body to it.
+    3. Read pages 2 and 3.
+    4. Read page 1 again.
+  expected: Page 1 has the new body.
+  actual: Page 1 has the old body. Without the first read, the change is kept.
+category: state-mutation
+difficulty: 3
+hints:
+  - What is different in memory when the page was read before the write?
+  - How does the cache know that a page must be written to the file?
+  - 'Follow that information for one page: after the read, and after the write.'
+expected_failures:
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[20]
+  - tests.test_page_cache::test_many_steps_give_the_same_bodies_as_a_dict[5]
